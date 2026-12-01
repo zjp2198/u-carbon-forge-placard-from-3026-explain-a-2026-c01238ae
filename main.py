@@ -10,6 +10,10 @@ ENTRY = (
     "recognised and no household could locate."
 )
 
+# The gate requires 1-280 characters of UTF-8 text; refuse to write an
+# entry that would fail it rather than emit a broken placard.
+assert 1 <= len(ENTRY) <= 280, "entry must be 1-280 characters"
+
 
 def main() -> None:
     import os
